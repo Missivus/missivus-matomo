@@ -131,6 +131,72 @@ class RedactorTest extends TestCase
         $this->assertTrue(strlen($result) < 2100);
     }
 
+    public function testASecretStraddlingTheCutLeavesNoFragmentBehind()
+    {
+        // Every offset that puts the 2,000-byte cut somewhere inside the secret. Cutting first left
+        // a prefix that no longer equalled the literal, so nothing recognised it.
+        $secret = 'STRADDLE-super-secret-value';
+        $redactor = new Redactor(array($secret));
+
+        for ($inside = 1; $inside < strlen($secret); $inside++) {
+            $result = $redactor->redactBody(str_repeat('x', 2000 - $inside) . $secret . str_repeat('y', 500));
+
+            $this->assertStringNotContainsString('S', $result, 'Cut ' . $inside . ' bytes into the secret');
+        }
+    }
+
+    public function testATokenStraddlingTheCutLeavesNoFragmentBehind()
+    {
+        $redactor = new Redactor();
+        $jwt = 'eyJhbGciOiJQUzI1NiJ9.' . str_repeat('QUJD', 100) . '.c2lnbmF0dXJl';
+
+        $bare = $redactor->redactBody(str_repeat('x', 1900) . ' ' . $jwt . str_repeat(' y', 300));
+        $json = $redactor->redactBody('{"pad":"' . str_repeat('x', 1900) . '","access_token":"opaque-' . str_repeat('QUJD', 100) . '"}');
+
+        $this->assertStringNotContainsString('eyJ', $bare);
+        $this->assertStringNotContainsString('QUJD', $bare);
+        $this->assertStringNotContainsString('opaque', $json);
+        $this->assertStringNotContainsString('QUJD', $json);
+    }
+
+    public function testTheAadstsCodeInAMicrosoftErrorUriSurvives()
+    {
+        $redactor = new Redactor();
+
+        foreach (array(
+            '{"error_codes":[90002],"error_uri":"https://login.microsoftonline.com/error?code=90002"}',
+            '{"error_uri":"https:\\/\\/login.microsoftonline.com\\/error?code=7000215"}',
+            'see https://login.microsoftonline.us/error?code=700027 for details',
+        ) as $text) {
+            $this->assertSame($text, $redactor->redact($text), 'An AADSTS code is public documentation, not a secret');
+        }
+    }
+
+    public function testEveryOtherCodeParameterIsStillBlanked()
+    {
+        $redactor = new Redactor();
+
+        foreach (array(
+            'https://app.example.test/callback?code=0.AXkA-authorisation',
+            'https://login.example.test/error?code=0.AXkA-authorisation',
+            'https://login.example.test/error?code=90002-authorisation',
+            'https://login.example.test/error?state=x&code=123456',
+            'grant_type=authorization_code&code=123456',
+            'one-time code=123456',
+        ) as $text) {
+            $result = $redactor->redact($text);
+
+            $this->assertStringContainsString('code=' . Redactor::MASK, $result, $text);
+            $this->assertStringNotContainsString('authorisation', str_replace('authorization_code', '', $result), $text);
+        }
+
+        $this->assertStringNotContainsString(
+            'SECRET-VALUE',
+            $redactor->redact('https://login.example.test/error?code=90002&client_secret=SECRET-VALUE'),
+            'The exemption covers the code and nothing after it'
+        );
+    }
+
     public function testAnEntraErrorEchoingTheSecretDoesNotLeakItThroughTheException()
     {
         $http = new FakeHttpClient();

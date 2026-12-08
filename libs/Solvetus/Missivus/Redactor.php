@@ -74,8 +74,11 @@ class Redactor
             // Credentials inside a URL: https://user:password@host. Anchored on the "://" so an
             // ordinary email address, which never has a scheme in front of it, is left alone.
             '~([a-z][a-z0-9+.\-]*://)[^/?#\s@]+@~i',
-            // A secret-looking parameter, in a query string or a form-encoded body alike.
-            '~\b((?:' . self::SECRET_PARAMS . ')=)[^&\s"\'>]+~i',
+            // A secret-looking parameter, in a query string or a form-encoded body alike. The one
+            // exemption is Microsoft's own error link, …/error?code=90002: that is the number of a
+            // published AADSTS error and the first thing an administrator needs. Digits only, and
+            // only directly after "/error?" — an authorisation code anywhere else is still blanked.
+            '~\b(?!(?<=/error\?)code=\d{4,10}(?![^&\s"\'>]))((?:' . self::SECRET_PARAMS . ')=)[^&\s"\'>]+~i',
             // A fragment on a URL. Nothing Missivus talks to uses one, and it is a well-worn place
             // for a token to hide, so the whole of it goes.
             '~(https?://[^\s#]*)#\S+~i',
@@ -102,7 +105,10 @@ class Redactor
     }
 
     /**
-     * Trim a Graph error body to something loggable, then redact it.
+     * Redact a Graph error body, then trim it to something loggable.
+     *
+     * In that order. Trimming first can cut a secret in two, and the half that is left matches
+     * neither the literal nor the pattern that would have caught the whole.
      *
      * @param string $body
      * @param int    $maxLength
@@ -110,12 +116,12 @@ class Redactor
      */
     public function redactBody($body, $maxLength = 2000)
     {
-        $body = (string) $body;
+        $body = $this->redact($body);
 
         if (strlen($body) > $maxLength) {
             $body = substr($body, 0, $maxLength) . '… (truncated)';
         }
 
-        return $this->redact($body);
+        return $body;
     }
 }
