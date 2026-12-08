@@ -1,7 +1,8 @@
 # Missivus — security review
 
 Review performed 2026-08-17 against the v0.1.1 tree, after the first live deployment. Finding 12 was
-added on 2026-08-18, from an external report against v0.1.3.
+added on 2026-08-18, from an external report against v0.1.3. Findings 13 and 14 were added on
+2026-12-08, from the compatibility test against Matomo 6.0.0.
 
 Scope, as commissioned: the Graph transport, the settings model, the `Missivus.sendTestEmail` API
 method, and the Vue component — audited for **secret leakage** through logs, API responses, HTML
@@ -30,6 +31,8 @@ Everything marked *(verified)* was checked against Matomo's own source at
 | 10 | A superuser can send test mail to any address, unthrottled | Low | **Accepted, documented** |
 | 11 | A DB-stored client secret is stored in plaintext in the `option` table | Low | **Mitigated, not eliminated** |
 | 12 | Endpoint override URLs were echoed verbatim into validation errors, logs and the test-email response | Low | **Fixed** |
+| 13 | A failed send showed Microsoft's error, with the tenant ID, to visitors and regular users | Low–Medium | **Fixed** |
+| 14 | Error bodies were cut to length before redaction, so part of a secret could survive the cut | Low | **Fixed** |
 
 ---
 
@@ -165,6 +168,42 @@ the API method would return.
 
 ---
 
+### 13. Microsoft's error details reached visitors — Low–Medium
+
+*Fixed in v0.1.7 and v1.0.1.*
+
+No secret was exposed; redaction held throughout. But a redacted error is still not a public one. It
+names the tenant, can name the application and the mailbox, and carries Microsoft's trace IDs. It got
+out in two ways:
+
+1. **The exception.** Matomo prints whatever its mail transport throws: to an anonymous visitor on
+   the password-reset page, and to a regular user who sends a report.
+2. **The log.** Matomo's default log writer, `screen`, turns a log line into a notification in the
+   session of whoever made the request. After a failed password reset, an anonymous visitor who then
+   opened a public dashboard saw the tenant ID and the sender mailbox. The forced-From warning,
+   which names the mailbox, could appear even when the email was sent.
+
+**Fix.**
+
+1. `GraphTransport::send()` throws `GraphException::toPublic()`: a generic sentence and a random
+   reference, with no status, no response body and no `previous`. This applies to superusers too.
+   Matomo runs a good deal of code as superuser on behalf of people who are not, so a role check
+   there could be wrong. The detail goes to the log under the same reference, and stays in the
+   `sendTestEmail` result (finding 7).
+2. `Adapter\MatomoLogger` marks every line `ignoreInScreenWriter`. Where `screen` is the only writer,
+   Matomo keeps no log at all, so errors also go to the PHP error log.
+
+### 14. Error bodies were cut before they were redacted — Low
+
+*Fixed in v0.1.7 and v1.0.1.*
+
+`Redactor::redactBody()` trimmed a response to 2,000 bytes and then redacted it. A secret or token
+lying across the cut lost its tail, and the part that was left no longer matched anything. Microsoft
+would have had to echo a credential at exactly that position, and no case is known. It now redacts
+first.
+
+---
+
 ## Verified clean
 
 ### 5. Secrets in the HTML source, the API response, or the JS console
@@ -226,14 +265,15 @@ two layers: the literal secrets we hold are blanked wherever they appear — whi
 echoing a submitted value back at us — and shape matching blanks `access_token` / `client_secret` /
 `client_assertion` / `uploadUrl` JSON fields, secret-looking `name=value` parameters, credentials
 and fragments inside a URL, `Bearer` headers, and bare JWTs, which catches values we were never
-given. A `preg_replace` failure (a huge body hitting the
-backtrack limit) returns the mask rather than the input: it fails closed. Bodies are truncated at
-2 KB before redaction.
+given. The one exemption is the numeric AADSTS code in Microsoft's own `/error?code=` link, which is
+public documentation. A `preg_replace` failure (a huge body hitting the
+backtrack limit) returns the mask rather than the input: it fails closed. Bodies are redacted first
+and then truncated at 2 KB.
 
 `Adapter\MatomoLogger` passes the message as a PSR-3 context value rather than interpolating it, so
 a brace inside a Graph error body cannot be mistaken for a placeholder.
 
-Thirteen tests in `RedactorTest` hold this, including one where an Entra error deliberately echoes
+The tests in `RedactorTest` hold this, including one where an Entra error deliberately echoes
 our own secret back, and one that asserts an ordinary mailbox address is *not* mistaken for URL
 credentials.
 

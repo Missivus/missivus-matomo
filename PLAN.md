@@ -463,6 +463,9 @@ needs Matomo loaded.
 
 ### 8.3 PHP floor
 
+> **Superseded 2026-12-08.** Since 0.1.7 and 1.0.1 `plugin.json` requires PHP 8.3 on both lines, and
+> tests run only on PHP releases with the November 2026 security fixes. What follows is history.
+
 `composer.json` on `5.x-dev` declares `"php": ">=7.2.5"` with a platform pin of `7.2.9` *(verified)*.
 So **PHP 7.2.5 is the floor** and the portable class uses no syntax above it: no typed properties,
 no arrow functions, no `??=`, no constructor promotion, no `match`, no trailing commas in argument

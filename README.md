@@ -63,10 +63,11 @@ verify it actually took effect.
 
 | Matomo version | Missivus release line | Branch | PHP |
 | --- | --- | --- | --- |
-| Matomo 5.x | 0.1.x | `main` | 7.2.5 or later |
-| Matomo 6.x | 1.x | `6.x-dev` | 8.1 or later |
+| Matomo 5.x | 0.1.x | `main` | 8.3 or later |
+| Matomo 6.x | 1.x | `6.x-dev` | 8.3 or later |
 
-- PHP with the `openssl` and `json` extensions (PHP 7.2.5 or later on the 0.1.x line, 8.1 or later on the 1.x line)
+- PHP with the `openssl` and `json` extensions (PHP 8.3 or later on both lines since 0.1.7 and 1.0.1;
+  [why, and what to do on an older PHP](https://github.com/Solvetus/missivus-matomo/blob/main/docs/faq.md#which-php-version-do-i-need))
 - A Microsoft 365 tenant, and an administrator who can create an app registration, grant admin
   consent, and run one Exchange Online PowerShell command
 - A shared mailbox to send from. It needs **no licence**
