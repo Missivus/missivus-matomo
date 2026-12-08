@@ -66,7 +66,8 @@ class GraphTransport extends Transport
     /**
      * @param Mail $mail
      * @return bool
-     * @throws GraphException When Graph fails and the fallback is off.
+     * @throws GraphException When Graph fails and the fallback is off. Safe to show to anybody: the
+     *                        detail is in the log, under the reference the message quotes.
      */
     public function send(Mail $mail)
     {
@@ -191,11 +192,20 @@ class GraphTransport extends Transport
      */
     private function handleFailure(GraphException $e, Mail $mail)
     {
+        // Matomo prints whatever is thrown here: to an anonymous visitor on the password-reset page,
+        // to any user who sends a report. So nobody gets the detail this way, superusers included —
+        // Matomo runs a good deal of code as superuser on behalf of people who are not, which makes
+        // "is this a superuser?" the wrong question to ask at this depth.
+        $public = $e->toPublic('Matomo log');
+
         // Logged at error level either way — the brief's hard rule is that nothing is swallowed.
-        $this->logger->error($this->redact('Missivus: sending over Microsoft Graph failed: ' . $e->getMessage()));
+        $this->logger->error($this->redact(
+            'Missivus: sending over Microsoft Graph failed (reference ' . $public->getReference() . '): '
+            . $e->getMessage()
+        ));
 
         if (!$this->config->shouldFallBackToDefaultTransport()) {
-            throw $e->redactedWith($this->redactor());
+            throw $public;
         }
 
         $this->logger->error('Missivus: falling back to Matomo\'s default mail transport');

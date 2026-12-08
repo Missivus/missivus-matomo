@@ -47,6 +47,13 @@ class ObservableGraphTransport extends GraphTransport
  */
 class GraphTransportTest extends TestCase
 {
+    /** An Entra rejection that also echoes the submitted secret and a token straight back. */
+    const ENTRA_ERROR = '{"error":"invalid_client","error_description":"AADSTS7000215: Invalid client secret'
+        . ' super-secret-value for app client-id in tenant tenant-id. Trace ID: trace-0001",'
+        . '"trace_id":"trace-0001","correlation_id":"correlation-0001","access_token":"fake-token-value",'
+        . '"debug":"Authorization: Bearer fake-token-value",'
+        . '"error_uri":"https://login.microsoftonline.com/error?code=7000215"}';
+
     /** @var FakeHttpClient */
     private $http;
 
@@ -204,6 +211,68 @@ class GraphTransportTest extends TestCase
         $this->assertStringContainsString('falling back', $errors);
     }
 
+    public function testAFailedSendTellsTheCallerNothingButAReference()
+    {
+        // Matomo prints this message on the public password-reset page.
+        $this->http->queueRaw(400, self::ENTRA_ERROR);
+
+        try {
+            $this->transport()->send($this->simpleMail());
+            $this->fail('Expected a GraphException');
+        } catch (GraphException $e) {
+            $this->assertSame(
+                'The email could not be sent. An administrator can find the details in the Matomo log'
+                . ' (reference: ' . $e->getReference() . ').',
+                $e->getMessage()
+            );
+            $this->assertSame(1, preg_match('/^[0-9a-f]{8}$/', $e->getReference()));
+            $this->assertNull($e->getPrevious(), 'A handler that prints the chain must not find the detail there');
+            $this->assertSame('', $e->getResponseBody());
+            $this->assertSame(0, $e->getHttpStatus());
+            $this->assertSame(0, $e->getCode());
+        }
+    }
+
+    public function testTheLogHasTheFullDetailUnderTheSameReference()
+    {
+        $this->http->queueRaw(400, self::ENTRA_ERROR);
+
+        try {
+            $this->transport()->send($this->simpleMail());
+            $this->fail('Expected a GraphException');
+        } catch (GraphException $e) {
+            $this->assertCount(1, $this->logger->errors);
+            $this->assertStringContainsString('(reference ' . $e->getReference() . ')', $this->logger->errors[0]);
+            $this->assertMicrosoftDetailIn($this->logger->errors[0]);
+            $this->assertNoCanaryIn($this->logger->everything(), 'the log');
+            $this->assertNoCanaryIn($e->getMessage(), 'the exception');
+        }
+    }
+
+    public function testTheTestEmailPathKeepsTheFullDetailForTheSuperuser()
+    {
+        $this->http->queueRaw(400, self::ENTRA_ERROR);
+        $transport = $this->transport();
+
+        try {
+            $transport->sendWithoutFallback($this->simpleMail());
+            $this->fail('Expected a GraphException');
+        } catch (GraphException $e) {
+            // The same call API::sendTestEmail() makes on its way to the browser.
+            $shown = $transport->redact($e->getMessage());
+
+            $this->assertMicrosoftDetailIn($shown);
+            $this->assertNoCanaryIn($shown, 'the test-email result');
+        }
+    }
+
+    public function testEveryFailureGetsItsOwnReference()
+    {
+        $first = (new GraphException('x'))->toPublic()->getReference();
+
+        $this->assertNotEquals($first, (new GraphException('x'))->toPublic()->getReference());
+    }
+
     public function testAnUnconfiguredPluginFailsLoudlyRatherThanSilently()
     {
         $this->config->problem = 'Missivus is not configured: missing sender mailbox';
@@ -266,7 +335,7 @@ class GraphTransportTest extends TestCase
             $this->assertNoSecretIn($e->getMessage(), 'the rethrown exception');
             $this->assertNoSecretIn($this->logger->everything(), 'the log');
             $this->assertNoSecretIn($transport->redact($e->getMessage()), 'the test-email API response');
-            $this->assertStringContainsString('graph_base_url', $e->getMessage(), 'The setting is still named');
+            $this->assertStringContainsString('graph_base_url', $this->logger->everything(), 'The setting is still named');
         }
     }
 
@@ -342,6 +411,29 @@ class GraphTransportTest extends TestCase
         $this->assertTrue($transport->send($this->simpleMail()));
         $this->assertSame(2, $this->http->count(), 'The token request and the send reached the fake Graph endpoint');
         $this->assertSame(0, $transport->defaultTransportCalls, 'PHPMailer was not used');
+    }
+
+    /**
+     * @param string $text
+     * @return void
+     */
+    private function assertMicrosoftDetailIn($text)
+    {
+        foreach (array('AADSTS7000215: Invalid client secret', 'trace-0001', 'correlation-0001', '/error?code=7000215') as $detail) {
+            $this->assertStringContainsString($detail, $text);
+        }
+    }
+
+    /**
+     * @param string $text
+     * @param string $where
+     * @return void
+     */
+    private function assertNoCanaryIn($text, $where)
+    {
+        foreach (array('super-secret-value', 'fake-token-value') as $canary) {
+            $this->assertStringNotContainsString($canary, $text, 'Leaked into ' . $where);
+        }
     }
 
     /**

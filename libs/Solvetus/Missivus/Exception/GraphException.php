@@ -15,6 +15,10 @@ use Solvetus\Missivus\Redactor;
  * Every failure Missivus raises. Carries the HTTP status and the response body, both already
  * redacted by whoever constructed it — a Graph or Entra error body is the single most useful thing
  * for diagnosing a misconfigured tenant, so it is deliberately preserved rather than swallowed.
+ *
+ * That makes the message one for administrators and logs only. Redacted is not the same as public:
+ * it still names the tenant, the application and the mailbox. Before a failure can reach anybody
+ * else, log it and throw toPublic() in its place.
  */
 class GraphException extends \RuntimeException
 {
@@ -26,6 +30,9 @@ class GraphException extends \RuntimeException
 
     /** @var string The message as given, before the response body was appended to it. */
     private $baseMessage;
+
+    /** @var string Set only on what toPublic() returns. */
+    private $reference = '';
 
     /**
      * @param string          $message
@@ -70,6 +77,36 @@ class GraphException extends \RuntimeException
         }
 
         return new self($message, $this->httpStatus, $body);
+    }
+
+    /**
+     * The same failure as anybody at all may see it: that it happened, and a reference to quote.
+     *
+     * Nothing of the original is carried over, not even as `previous`, because hosts print exception
+     * chains. The caller is expected to log the original together with getReference().
+     *
+     * @param string $logName What the host calls its log, e.g. "Matomo log".
+     * @return GraphException
+     */
+    public function toPublic($logName = 'application log')
+    {
+        $reference = bin2hex(random_bytes(4));
+
+        $public = new self(
+            'The email could not be sent. An administrator can find the details in the ' . $logName
+            . ' (reference: ' . $reference . ').'
+        );
+        $public->reference = $reference;
+
+        return $public;
+    }
+
+    /**
+     * @return string Ties a public failure to its log line. Empty on any other failure.
+     */
+    public function getReference()
+    {
+        return $this->reference;
     }
 
     /**
