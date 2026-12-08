@@ -4,7 +4,7 @@
 # Self-contained on purpose: tools/matomo-tests.sh does everything in Docker, so this workflow uses
 # no action except GitHub's own checkout. It replaces matomo-org/github-action-tests, which pulls in
 # shivammathur/setup-php and is therefore blocked by the repository's Actions policy (GitHub-owned
-# actions only). The same script runs on a laptop: `tools/matomo-tests.sh 6.0.0 8.1 mysql:8.0`.
+# actions only). The same script runs on a laptop: `tools/matomo-tests.sh 6.0.0 8.3 mysql:8.0`.
 name: Plugin Missivus Tests
 
 on:
@@ -30,8 +30,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # The Matomo 6 PHP floor and ceiling.
-        php: [ '8.1', '8.6' ]
+        # Patched PHP only. 8.3 is the plugin's floor, 8.6 the newest PHP Matomo 6 supports.
+        php: [ '8.3', '8.6' ]
         # The first Matomo 6 release this line supports, and the tip of Matomo's 6.x branch.
         matomo: [ '6.0.0', '6.x-dev' ]
         database: [ 'mysql:8.0', 'mariadb:10.6' ]

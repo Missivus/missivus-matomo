@@ -8,7 +8,7 @@
 # what a developer runs on a laptop, so the two cannot drift.
 #
 #     tools/matomo-tests.sh <matomo-ref> <php-version> <db-image>
-#     tools/matomo-tests.sh 6.0.0 8.1 mysql:8.0
+#     tools/matomo-tests.sh 6.0.0 8.3 mysql:8.0
 #     tools/matomo-tests.sh 6.x-dev 8.6 mariadb:10.6
 #
 # <matomo-ref> is any tag or branch of matomo-org/matomo. The plugin is taken from the committed
@@ -53,6 +53,18 @@ esac
 
 echo "::group::Matomo $matomo_ref, PHP $php_version, $db_image"
 
+# Never test on a PHP without the security fixes of 19 November 2026. Each supported branch maps to
+# its first patched release; a branch that is not listed is refused. Pulled first, so that a stale
+# local image cannot stand in for the current one.
+case "$php_version" in
+  8.3) php_patched=8.3.37 ;;
+  8.4) php_patched=8.4.28 ;;
+  8.5) php_patched=8.5.13 ;;
+  8.6) php_patched=8.6.0 ;;
+  *) echo "PHP $php_version is not a supported, patched branch (8.3, 8.4, 8.5, 8.6)" >&2; exit 2 ;;
+esac
+docker pull -q "php:$php_version-cli" >/dev/null
+
 # Matomo at the requested ref, with its submodules (some bundled plugins live in them).
 git -c advice.detachedHead=false clone -q --depth 1 --branch "$matomo_ref" --recurse-submodules --shallow-submodules \
   https://github.com/matomo-org/matomo.git "$work/matomo"
@@ -78,7 +90,7 @@ docker run --rm --user "$(id -u):$(id -g)" -e COMPOSER_HOME=/tmp/composer -e COM
 # The PHP image Matomo's tests need: the official CLI image plus the two MySQL drivers, and
 # mbstring where the image lacks it (php:8.6-cli does not bundle it; PHPUnit refuses to start
 # without it).
-docker build -q -t "$php_image" - >/dev/null <<EOF
+docker build -q --label "$label" -t "$php_image" - >/dev/null <<EOF
 FROM php:$php_version-cli
 RUN set -e; \
     if ! php -m | grep -qx mbstring; then \
@@ -87,6 +99,14 @@ RUN set -e; \
     fi; \
     docker-php-ext-install -j"\$(nproc)" pdo_mysql mysqli >/dev/null
 EOF
+
+# Checked in the image the tests run in, not in the one it was built from: a cached build could lag.
+php_running="$(docker run --rm "$php_image" php -r 'echo PHP_VERSION;')"
+if ! docker run --rm "$php_image" php -r 'exit(version_compare(PHP_VERSION, $argv[1], ">=") ? 0 : 1);' "$php_patched"; then
+  echo "PHP $php_running is older than $php_patched, the first patched release of its branch" >&2
+  exit 1
+fi
+echo "PHP $php_running (patched: $php_patched or later)"
 
 # A throwaway database on a private network with no published port. Its password is generated
 # here, lives only in the work directory, and is removed with it.
