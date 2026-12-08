@@ -84,7 +84,11 @@ archive="$repo_root/dist/Missivus-$version.zip"
 mkdir -p "$repo_root/dist"
 rm -f "$archive"
 
-( cd "$staging" && zip -q -r -X "$archive" Missivus )
+# STAMP is set by tools/build-release.sh: fixed times, order and permissions, so that one commit
+# always gives the same bytes.
+chmod -R u=rwX,go=rX "$staging/Missivus"
+[ -z "${STAMP:-}" ] || find "$staging/Missivus" -exec touch -t "$STAMP" {} +
+( cd "$staging" && find Missivus | LC_ALL=C sort | zip -q -X "$archive" -@ )
 
 echo "Built $archive"
 echo
