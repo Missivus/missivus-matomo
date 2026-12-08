@@ -6,6 +6,8 @@ All notable changes to Missivus for Matomo are recorded here. The format follows
 
 ## [Unreleased]
 
+- ci: GitHub builds the release zip and attaches it to the Release with its SHA-256.
+
 ## [0.1.7] — 2026-12-08
 
 ### Security
