@@ -154,11 +154,18 @@ mkdir -p "$work/matomo/tmp"
 echo "::endgroup::"
 
 # MATOMO_REPORT_DEPRECATIONS: Matomo hides PHP deprecations from 8.4 on unless asked; ask.
+#
+# --ignore-warn: Matomo's console turns a successful command into exit 1 when anything in the
+# console process itself logged a warning (core/Console.php). On a Matomo branch ahead of a PHP
+# release that is core's own code - 6.x-dev on PHP 8.6 logs deprecations from
+# plugins/CoreVue/Commands/Build.php - and would fail this plugin's build for something it cannot
+# fix. The tests run in a PHPUnit subprocess whose exit code is unaffected, and a warning that
+# names this plugin's own files still fails the run below.
 set +e
 docker run --rm --user "$(id -u):$(id -g)" --network "$net" \
   -e MATOMO_REPORT_DEPRECATIONS=1 \
   -v "$work/matomo:/var/www/html" -w /var/www/html "$php_image" \
-  sh -c 'php -v | head -1 && php -d memory_limit=768M ./console tests:run Missivus' \
+  sh -c 'php -v | head -1 && php -d memory_limit=768M ./console tests:run Missivus --ignore-warn' \
   | tee "$work/tests.out"
 status=${PIPESTATUS[0]}
 set -e
@@ -166,6 +173,12 @@ set -e
 if [ "$status" -ne 0 ]; then
   echo "tests:run exited $status" >&2
   exit "$status"
+fi
+
+if grep -E '(WARNING|ERROR|Deprecated|Warning:|Notice:)' "$work/tests.out" | grep -q 'plugins/Missivus/'; then
+  echo "Warnings or deprecations from plugins/Missivus/ were logged:" >&2
+  grep -E '(WARNING|ERROR|Deprecated|Warning:|Notice:)' "$work/tests.out" | grep 'plugins/Missivus/' >&2
+  exit 1
 fi
 
 # A run that finds nothing to execute exits 0. That is how this suite once passed while testing
