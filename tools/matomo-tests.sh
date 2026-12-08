@@ -75,10 +75,17 @@ docker run --rm --user "$(id -u):$(id -g)" -e COMPOSER_HOME=/tmp/composer -e COM
   -v "$work/matomo:/app" -w /app composer:2 \
   install --no-interaction --no-progress --ignore-platform-reqs --quiet
 
-# The PHP image Matomo's tests need: the official CLI image plus the two MySQL drivers.
+# The PHP image Matomo's tests need: the official CLI image plus the two MySQL drivers, and
+# mbstring where the image lacks it (php:8.6-cli does not bundle it; PHPUnit refuses to start
+# without it).
 docker build -q -t "$php_image" - >/dev/null <<EOF
 FROM php:$php_version-cli
-RUN docker-php-ext-install -j"\$(nproc)" pdo_mysql mysqli >/dev/null
+RUN set -e; \
+    if ! php -m | grep -qx mbstring; then \
+      apt-get update -qq && apt-get install -y -qq --no-install-recommends libonig-dev >/dev/null; \
+      docker-php-ext-install -j"\$(nproc)" mbstring >/dev/null; \
+    fi; \
+    docker-php-ext-install -j"\$(nproc)" pdo_mysql mysqli >/dev/null
 EOF
 
 # A throwaway database on a private network with no published port. Its password is generated
