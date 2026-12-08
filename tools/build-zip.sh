@@ -42,6 +42,7 @@ contents=(
   SystemSettings.php
   Adapter
   Configuration
+  Diagnostic
   Mail
   config
   lang

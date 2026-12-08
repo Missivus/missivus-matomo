@@ -46,4 +46,9 @@ return array(
     Solvetus\Missivus\Contract\LoggerInterface::class => Piwik\DI::autowire(
         Piwik\Plugins\Missivus\Adapter\MatomoLogger::class
     ),
+
+    // One more line in Administration → Diagnostic → System Check.
+    'diagnostics.optional' => Piwik\DI::add(array(
+        Piwik\DI::get(Piwik\Plugins\Missivus\Diagnostic\PhpSecurityReleaseCheck::class),
+    )),
 );
