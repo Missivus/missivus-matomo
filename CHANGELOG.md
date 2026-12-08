@@ -9,6 +9,7 @@ All notable changes to Missivus for Matomo are recorded here. The format follows
 ### Changed
 
 - ci: the release workflow now creates the Release with GitHub's own gh CLI instead of the third-party softprops/action-gh-release (supply-chain hardening). No change to the plugin.
+- ci: the Matomo 6 plugin tests no longer use matomo-org/github-action-tests, which pulls in the third-party shivammathur/setup-php and is blocked by the repository's Actions policy (GitHub-owned actions only). The new `tools/matomo-tests.sh` runs `./console tests:run Missivus` against a Matomo checkout and a real database entirely in Docker, on CI and locally alike. The matrix now tests the Matomo 6.0.0 release itself (previously the action resolved the minimum to the 6.0.0-b1 tag) and Matomo's 6.x branch, on PHP 8.1 and 8.6, MySQL 8.0 and MariaDB 10.6. No change to the plugin.
 
 ## [1.0.0] — 2026-09-13
 

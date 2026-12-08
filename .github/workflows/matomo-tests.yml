@@ -1,5 +1,10 @@
-# Action for running tests
-# Generated to match: ./console generate:test-action --plugin="Missivus" --php-versions="matomo6_min_php,matomo6_max_php"
+# Plugin tests on Matomo 6, run with Matomo's own `./console tests:run Missivus` against a real
+# Matomo checkout and a real database.
+#
+# Self-contained on purpose: tools/matomo-tests.sh does everything in Docker, so this workflow uses
+# no action except GitHub's own checkout. It replaces matomo-org/github-action-tests, which pulls in
+# shivammathur/setup-php and is therefore blocked by the repository's Actions policy (GitHub-owned
+# actions only). The same script runs on a laptop: `tools/matomo-tests.sh 6.0.0 8.1 mysql:8.0`.
 name: Plugin Missivus Tests
 
 on:
@@ -11,16 +16,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  actions: read
-  checks: none
   contents: read
-  deployments: none
-  issues: read
-  packages: none
-  pull-requests: read
-  repository-projects: none
-  security-events: none
-  statuses: none
 
 concurrency:
   group: php-${{ github.ref }}
@@ -28,27 +24,26 @@ concurrency:
 
 jobs:
   PluginTests:
+    name: PHP ${{ matrix.php }} · Matomo ${{ matrix.matomo }} · ${{ matrix.database }}
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        php: [ 'matomo6_min_php', 'matomo6_max_php' ]
-        target: [ 'minimum_required_matomo', 'maximum_supported_matomo' ]
-        database:
-          - { engine: 'Mysql', version: '8.0' }
-          - { engine: 'Mariadb', version: '10.6' }
+        # The Matomo 6 PHP floor and ceiling.
+        php: [ '8.1', '8.6' ]
+        # The first Matomo 6 release this line supports, and the tip of Matomo's 6.x branch.
+        matomo: [ '6.0.0', '6.x-dev' ]
+        database: [ 'mysql:8.0', 'mariadb:10.6' ]
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
         with:
-          lfs: true
           persist-credentials: false
       - name: Run tests
-        uses: matomo-org/github-action-tests@main
-        with:
-          plugin-name: 'Missivus'
-          php-version: ${{ matrix.php }}
-          test-type: 'PluginTests'
-          mysql-engine: ${{ matrix.database.engine }}
-          mysql-version: ${{ matrix.database.version }}
-          matomo-test-branch: ${{ matrix.target }}
-          upload-artifacts: false
+        env:
+          MATOMO_REF: ${{ matrix.matomo }}
+          PHP_VERSION: ${{ matrix.php }}
+          DB_IMAGE: ${{ matrix.database }}
+          # Read-only; lets Composer fetch GitHub-hosted packages without the anonymous rate limit.
+          GITHUB_TOKEN: ${{ github.token }}
+        run: tools/matomo-tests.sh "$MATOMO_REF" "$PHP_VERSION" "$DB_IMAGE"
