@@ -6,9 +6,40 @@ All notable changes to Missivus for Matomo are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.1.7] — 2026-12-08
+
+### Security
+
+- **Microsoft's error details are no longer shown to visitors.** When an email failed, Matomo printed
+  Microsoft's answer to whoever had triggered it: an anonymous visitor on the password-reset page, or
+  a regular user sending a report. It named the tenant and carried Microsoft's trace IDs. No secret
+  was exposed. Now everyone sees "The email could not be sent", with a short reference. The full
+  detail is in the Matomo log under that reference, and superusers still see it in the result of
+  **Send test email**.
+- **Missivus log lines no longer appear as on-screen notifications.** Matomo's default log writer
+  shows log lines to the current visitor, and on a Matomo with public dashboards that could be
+  anyone. Where it is the only writer configured, failures now go to the PHP error log, so they are
+  never lost. The installation guide shows how to turn on Matomo's log file.
+- Error texts are redacted before they are shortened. In the old order, part of a secret lying across
+  the cut could have survived.
+
 ### Changed
 
+- **PHP 8.3 is now the minimum** (it was 7.2.5). PHP published security fixes on 19 November 2026;
+  PHP 8.1 and older did not get them, and support for 8.2 ends on 31 December 2026. Sites on an older
+  PHP keep Missivus 0.1.6 until they upgrade PHP.
 - ci: the release workflow now creates the Release with GitHub's own gh CLI instead of the third-party softprops/action-gh-release (supply-chain hardening). No change to the plugin.
+- ci: this line now has its own plugin test workflow. `tools/matomo-tests.sh` runs `./console tests:run Missivus` in Docker on Matomo 5.0.0, 5.14.3 and 5.x-dev, with PHP 8.3 and 8.6, MySQL 8.0 and MariaDB 10.6. It refuses to run on a PHP without the November 2026 security fixes. No change to the plugin.
+
+### Added
+
+- A line in Matomo's System Check, for superusers only, that warns when PHP may lack the November
+  2026 security fixes (older than 8.3.37, 8.4.28, 8.5.13 or 8.6.0). It is a warning only, because
+  distributions often add the fixes without changing the version number.
+
+### Fixed
+
+- The AADSTS code in Microsoft's `error_uri` is no longer masked, so administrators can look it up.
 
 ## [0.1.6] — 2026-09-13
 
@@ -183,6 +214,7 @@ Initial release.
   test-email button.
 - Optional fallback to Matomo's own transport, off by default; nothing is ever swallowed.
 
+[0.1.7]: https://github.com/Solvetus/missivus-matomo/releases/tag/v0.1.7
 [0.1.6]: https://github.com/Solvetus/missivus-matomo/releases/tag/v0.1.6
 [0.1.5]: https://github.com/Solvetus/missivus-matomo/releases/tag/v0.1.5
 [0.1.4]: https://github.com/Solvetus/missivus-matomo/releases/tag/v0.1.4

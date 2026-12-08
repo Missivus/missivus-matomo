@@ -1,6 +1,6 @@
 {
     "name": "Missivus",
-    "version": "0.1.6",
+    "version": "0.1.7",
     "description": "Missivus for Matomo — send Matomo email through Microsoft Graph with application permissions and a shared mailbox. No SMTP, no user login.",
     "theme": false,
     "category": "integration",
@@ -21,10 +21,10 @@
         }
     ],
     "archive": {
-        "exclude": ["/dist", "/tools", "/PLAN.md", "/docs/BRIEF.md"]
+        "exclude": ["/dist", "/tools", "/PLAN.md", "/docs/BRIEF.md", "/docs/release-notes"]
     },
     "require": {
         "matomo": ">=5.0.0-b1,<6.0.0-b1",
-        "php": ">=7.2.5"
+        "php": ">=8.3"
     }
 }
