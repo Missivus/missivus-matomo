@@ -155,11 +155,34 @@ send Nextcloud's and Ghost's own outbound email the same way. See
 
 | Matomo version | Missivus release line | Branch | PHP |
 | --- | --- | --- | --- |
-| Matomo 5.x | 0.1.x | `main` | 7.2.5 or later |
-| Matomo 6.x | 1.x | `6.x-dev` | 8.1 or later |
+| Matomo 5.x | 0.1.x | `main` | 8.3 or later |
+| Matomo 6.x | 1.x | `6.x-dev` | 8.3 or later |
 
 The Marketplace offers the right line automatically, based on the Matomo version you have
 installed. A manual install from GitHub takes the latest tag on the branch matching your Matomo.
+
+## Which PHP version do I need?
+
+**PHP 8.3 or later**, on both lines, since 0.1.7 and 1.0.1. PHP published security fixes on
+19 November 2026. PHP 8.1 and older did not get them, and support for 8.2 ends on 31 December 2026.
+
+- **On PHP 8.1 or 8.2?** Keep the Missivus version you have until you have upgraded PHP. The
+  Marketplace does not offer you the new one before that. Do not copy it in by hand: Matomo will not
+  load it on an older PHP, and email goes back to Matomo's own mail settings.
+- **On PHP 8.3 or later?** **Administration → Diagnostic → System Check** has a line called
+  *Missivus: PHP security release*. It warns when your PHP is older than 8.3.37, 8.4.28, 8.5.13 or
+  8.6.0, the first releases with the fixes. It is a warning only. Debian, Ubuntu and others often add
+  the fixes without changing the version number, so ask your host.
+
+## A visitor saw "The email could not be sent" with a reference. Where are the details?
+
+In your Matomo log, on the line with the same reference. Visitors and regular users never see
+Microsoft's error, because it names your tenant. Two places have it in full:
+
+- **Send test email** on the Missivus settings page, for superusers.
+- The Matomo log. Matomo keeps no log file unless you ask for one; the
+  [installation guide](https://github.com/Solvetus/missivus-matomo/blob/main/docs/index.md#finding-a-failure-by-its-reference)
+  shows how. Until you do, Missivus writes failures to the PHP error log.
 
 ## Where do I report a bug, or a security problem?
 

@@ -6,8 +6,11 @@ Pick the release line that matches your Matomo:
 
 | Matomo version | Missivus release line | Branch | PHP |
 | --- | --- | --- | --- |
-| Matomo 5.x | 0.1.x | `main` | 7.2.5 or later |
-| Matomo 6.x | 1.x | `6.x-dev` | 8.1 or later |
+| Matomo 5.x | 0.1.x | `main` | 8.3 or later |
+| Matomo 6.x | 1.x | `6.x-dev` | 8.3 or later |
+
+On PHP 8.1 or 8.2, keep the Missivus version you have and
+[upgrade PHP first](https://github.com/Solvetus/missivus-matomo/blob/main/docs/faq.md#which-php-version-do-i-need).
 
 You will need:
 
@@ -469,9 +472,26 @@ the real `Piwik\Mail` path rather than the test button.
 | Nothing happens, no error | Missivus is switched off, so Matomo used its own settings | Tick **Send email through Microsoft Graph** |
 | The **Send test email** button is greyed out | The saved settings are incomplete, or Missivus is switched off | Read the note under the button — it names what is missing. Fill it in and click **Save** |
 
-Missivus writes every failure to Matomo's log at error level, so
-**Administration → Diagnostic → System Check** and your Matomo log are the next place to look.
-Secrets are redacted before anything is logged.
+### Finding a failure by its reference
+
+When a real email fails, whoever triggered it sees only this:
+
+> The email could not be sent. An administrator can find the details in the Matomo log
+> (reference: 1a2b3c4d).
+
+Microsoft's full answer is in the log at error level, on the line with the same reference. Secrets
+are redacted before anything is logged.
+
+Matomo does not keep a log file by default. To get one, add this to `config/config.ini.php`, and the
+lines appear in `tmp/logs/matomo.log`:
+
+```ini
+[log]
+log_writers[] = "file"
+```
+
+Until you do, Missivus writes failures to the PHP error log instead, which is often the web server's
+error log. It never uses Matomo's on-screen log notifications, because visitors can see those.
 
 If Entra rejects the certificate assertion with a signature error and you have checked everything
 above, add `certificate_algorithm = "RS256"` to the `[Missivus]` section. Missivus signs with PS256
