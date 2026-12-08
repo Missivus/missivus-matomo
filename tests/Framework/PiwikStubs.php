@@ -9,7 +9,8 @@
 
 /**
  * Just enough of Piwik\Mail and Piwik\Mail\Transport for the transport's own behaviour — forced
- * From, the fallback switch, attachment mapping — to be tested without a Matomo checkout.
+ * From, the fallback switch, attachment mapping — to be tested without a Matomo checkout. The logger
+ * contract is here for the same reason, for MatomoLogger.
  *
  * Defined only when the real classes are absent, so under `./console tests:run Missivus` the tests
  * run against Matomo's actual implementations. The getters mirror core/Mail.php on 5.x-dev; if
@@ -135,6 +136,19 @@ namespace Piwik\Mail {
                     . ' A test reaching this line meant to override sendWithDefaultTransport().'
                 );
             }
+        }
+    }
+}
+
+namespace Piwik\Log {
+    if (!interface_exists('Piwik\\Log\\LoggerInterface')) {
+        interface LoggerInterface
+        {
+            public function error($message, array $context = array());
+
+            public function warning($message, array $context = array());
+
+            public function info($message, array $context = array());
         }
     }
 }
