@@ -6,6 +6,8 @@ All notable changes to Missivus for Matomo are recorded here. The format follows
 
 ## [Unreleased]
 
+## [1.0.2] — 2026-12-09
+
 ### Security
 
 - **Redirects are no longer followed.** Missivus sent its requests through Matomo's HTTP client,
@@ -25,6 +27,8 @@ All notable changes to Missivus for Matomo are recorded here. The format follows
 
 ### Changed
 
+- Links point to the Missivus GitHub organisation (github.com/Missivus/missivus-matomo) and to
+  missivus.com; the plugin's author is Missivus. The plugin name is unchanged.
 - ci: GitHub builds the release zip and attaches it to the Release with its SHA-256.
 
 ## [1.0.1] — 2026-12-08
@@ -151,7 +155,7 @@ marks the platform, not new behaviour.
     rethrows, and `API.sendTestEmail` applies the same pass to the message it returns.
 
   Reported by [@textagroup](https://github.com/textagroup) (Kirk Mayo) —
-  [#1](https://github.com/Solvetus/missivus-matomo/issues/1). Thank you. Written up as finding 12 in
+  [#1](https://github.com/Missivus/missivus-matomo/issues/1). Thank you. Written up as finding 12 in
   [docs/SECURITY.md](docs/SECURITY.md).
 
 ### Added
@@ -273,12 +277,13 @@ Initial release.
   test-email button.
 - Optional fallback to Matomo's own transport, off by default; nothing is ever swallowed.
 
-[1.0.1]: https://github.com/Solvetus/missivus-matomo/releases/tag/v1.0.1
-[1.0.0]: https://github.com/Solvetus/missivus-matomo/releases/tag/v1.0.0
-[0.1.6]: https://github.com/Solvetus/missivus-matomo/releases/tag/v0.1.6
-[0.1.5]: https://github.com/Solvetus/missivus-matomo/releases/tag/v0.1.5
-[0.1.4]: https://github.com/Solvetus/missivus-matomo/releases/tag/v0.1.4
-[0.1.3]: https://github.com/Solvetus/missivus-matomo/releases/tag/v0.1.3
-[0.1.2]: https://github.com/Solvetus/missivus-matomo/releases/tag/v0.1.2
-[0.1.1]: https://github.com/Solvetus/missivus-matomo/releases/tag/v0.1.1
-[0.1.0]: https://github.com/Solvetus/missivus-matomo/releases/tag/v0.1.0
+[1.0.2]: https://github.com/Missivus/missivus-matomo/releases/tag/v1.0.2
+[1.0.1]: https://github.com/Missivus/missivus-matomo/releases/tag/v1.0.1
+[1.0.0]: https://github.com/Missivus/missivus-matomo/releases/tag/v1.0.0
+[0.1.6]: https://github.com/Missivus/missivus-matomo/releases/tag/v0.1.6
+[0.1.5]: https://github.com/Missivus/missivus-matomo/releases/tag/v0.1.5
+[0.1.4]: https://github.com/Missivus/missivus-matomo/releases/tag/v0.1.4
+[0.1.3]: https://github.com/Missivus/missivus-matomo/releases/tag/v0.1.3
+[0.1.2]: https://github.com/Missivus/missivus-matomo/releases/tag/v0.1.2
+[0.1.1]: https://github.com/Missivus/missivus-matomo/releases/tag/v0.1.1
+[0.1.0]: https://github.com/Missivus/missivus-matomo/releases/tag/v0.1.0
