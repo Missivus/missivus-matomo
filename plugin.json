@@ -1,6 +1,6 @@
 {
     "name": "Missivus",
-    "version": "0.1.7",
+    "version": "0.1.8",
     "description": "Missivus for Matomo — send Matomo email through Microsoft Graph with application permissions and a shared mailbox. No SMTP, no user login.",
     "theme": false,
     "category": "integration",
@@ -9,15 +9,15 @@
     "homepage": "https://missivus.com",
     "support": {
         "email": "support@missivus.com",
-        "issues": "https://github.com/Solvetus/missivus-matomo/issues",
-        "source": "https://github.com/Solvetus/missivus-matomo",
-        "docs": "https://missivus.com/matomo/"
+        "issues": "https://github.com/Missivus/missivus-matomo/issues",
+        "source": "https://github.com/Missivus/missivus-matomo",
+        "docs": "https://missivus.com/en/matomo"
     },
     "authors": [
         {
-            "name": "Solvetus",
+            "name": "Missivus",
             "email": "support@missivus.com",
-            "homepage": "https://solvetus.com"
+            "homepage": "https://missivus.com"
         }
     ],
     "archive": {
