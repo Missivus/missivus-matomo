@@ -6,6 +6,13 @@ All notable changes to Missivus for Matomo are recorded here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Portuguese (Portugal), French, Spanish and Italian translations, in the files Matomo itself uses
+  for them (`lang/pt.json`, `fr.json`, `es.json`, `it.json`), with Matomo's own words for common
+  terms. A new test fails when a language file's keys, placeholders, HTML tags or links differ
+  from `en.json`.
+
 ## [0.1.8] — 2026-12-09
 
 ### Security
