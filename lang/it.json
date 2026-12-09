@@ -1,16 +1,16 @@
 {
     "Missivus": {
-        "PluginDescription": "Invia tutte le email di Matomo tramite l'API Microsoft Graph, con permessi applicativi e una casella condivisa. Nessun accesso utente, nessun OAuth delegato, nessun SMTP.",
+        "PluginDescription": "Invia tutte le email di Matomo tramite l'API Microsoft Graph, con autorizzazioni dell'applicazione e una cassetta postale condivisa. Nessun accesso utente, nessun OAuth delegato, nessun SMTP.",
         "SettingsHeadline": "Missivus — email tramite Microsoft Graph",
 
         "SettingEnabledTitle": "Invia le email tramite Microsoft Graph",
         "SettingEnabledDescription": "Finché è disattivato, Matomo continua a usare le proprie impostazioni email. Attivalo quando i campi qui sotto sono compilati e l'email di prova funziona.",
 
-        "SettingTenantIdTitle": "ID della directory (tenant)",
-        "SettingTenantIdDescription": "L'ID della directory (tenant) indicato nella pagina Panoramica della registrazione della tua app in Microsoft Entra.",
+        "SettingTenantIdTitle": "ID directory (tenant)",
+        "SettingTenantIdDescription": "L'ID directory (tenant) indicato nella pagina Panoramica della registrazione della tua app in Microsoft Entra.",
 
-        "SettingClientIdTitle": "ID dell'applicazione (client)",
-        "SettingClientIdDescription": "L'ID dell'applicazione (client) indicato nella pagina Panoramica della registrazione della tua app in Microsoft Entra.",
+        "SettingClientIdTitle": "ID applicazione (client)",
+        "SettingClientIdDescription": "L'ID applicazione (client) indicato nella pagina Panoramica della registrazione della tua app in Microsoft Entra.",
 
         "SettingAuthMethodTitle": "Metodo di autenticazione",
         "SettingAuthMethodDescription": "Il modo in cui Matomo dimostra di essere la tua applicazione. Un segreto client è il più rapido da configurare. Un certificato è più sicuro e non viaggia nel corpo di una richiesta, ma devi gestire un file di chiave su questo server.",
@@ -24,14 +24,14 @@
         "SettingCertificatePathDescription": "Serve solo se hai scelto Certificato. Percorso assoluto, su questo server, di un file PEM che contiene sia la chiave privata sia il certificato. Tienilo fuori dalla directory del plugin, leggibile solo dall'utente del server web.",
 
         "SettingCertificatePassphraseTitle": "Passphrase del certificato",
-        "SettingCertificatePassphraseDescription": "Serve solo se la chiave privata è cifrata. Viene salvata in sola scrittura: non viene più mostrata né scritta nel log.",
+        "SettingCertificatePassphraseDescription": "Serve solo se la chiave privata è crittografata. Viene salvata in sola scrittura: non viene più mostrata né scritta nel log.",
 
-        "SettingSenderMailboxTitle": "Casella mittente",
-        "SettingSenderMailboxDescription": "La casella condivisa da cui viene inviata ogni email, ad esempio noreply@example.com.",
-        "SettingSenderMailboxHelp": "Questo indirizzo viene anche imposto come indirizzo mittente (From) di ogni email, perché l'invio con soli permessi applicativi non può usarne un altro. Imposta noreply_email_address nella sezione [General] di config.ini.php sullo stesso indirizzo.",
+        "SettingSenderMailboxTitle": "Cassetta postale mittente",
+        "SettingSenderMailboxDescription": "La cassetta postale condivisa da cui viene inviata ogni email, ad esempio noreply@example.com.",
+        "SettingSenderMailboxHelp": "Questo indirizzo viene anche imposto come indirizzo mittente (From) di ogni email, perché l'invio con le sole autorizzazioni dell'applicazione non può usarne un altro. Imposta noreply_email_address nella sezione [General] di config.ini.php sullo stesso indirizzo.",
 
         "SettingSaveToSentItemsTitle": "Conserva una copia in Posta inviata",
-        "SettingSaveToSentItemsDescription": "Salva ogni email inviata nella cartella Posta inviata della casella condivisa. Disattivato per impostazione predefinita, così una casella no-reply non si riempie.",
+        "SettingSaveToSentItemsDescription": "Salva ogni email inviata nella cartella Posta inviata della cassetta postale condivisa. Disattivato per impostazione predefinita, così una cassetta postale no-reply non si riempie.",
 
         "SettingFallbackTitle": "Ripiega sulle impostazioni email di Matomo",
         "SettingFallbackDescription": "Se Microsoft Graph non riesce, riprova con le impostazioni SMTP o PHP mail configurate in Matomo. Disattivato per impostazione predefinita: meglio un errore visibile che un'email che si perde in silenzio. In ogni caso, l'errore viene scritto nel log.",
@@ -39,9 +39,9 @@
         "SettingTestEmailTitle": "Invia un'email di prova",
         "SettingTestEmailDescription": "La prova usa le impostazioni salvate, non quello che vedi ora sullo schermo. Compila tutto, clicca su Salva, poi invia un'email di prova per verificare l'intero percorso, dall'inizio alla fine. Se non riesce, viene mostrato l'errore esatto di Microsoft.",
 
-        "ValidationTenantId": "Questo non sembra un ID della directory (tenant). Incolla il valore dalla pagina Panoramica della registrazione della tua app: l'ID stesso, come 1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d, oppure il dominio del tuo tenant, come tuaazienda.onmicrosoft.com.",
-        "ValidationClientId": "Questo non sembra un ID dell'applicazione (client). Incolla il valore dalla pagina Panoramica della registrazione della tua app, nel formato 1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d.",
-        "ValidationSenderMailbox": "Questo non è un indirizzo email valido. Inserisci la casella condivisa da cui verrà inviata ogni email, ad esempio noreply@example.com.",
+        "ValidationTenantId": "Questo non sembra un ID directory (tenant). Incolla il valore dalla pagina Panoramica della registrazione della tua app: l'ID stesso, come 1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d, oppure il dominio del tuo tenant, come tuaazienda.onmicrosoft.com.",
+        "ValidationClientId": "Questo non sembra un ID applicazione (client). Incolla il valore dalla pagina Panoramica della registrazione della tua app, nel formato 1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d.",
+        "ValidationSenderMailbox": "Questo non è un indirizzo email valido. Inserisci la cassetta postale condivisa da cui verrà inviata ogni email, ad esempio noreply@example.com.",
         "ValidationCertificatePath": "Inserisci il percorso completo del file del certificato, a partire dalla radice del server, ad esempio /etc/matomo/missivus.pem.",
         "ValidationCertificatePathUnreadable": "Non c'è nessun file leggibile in %1$s. Controlla il percorso e che il file sia leggibile dall'utente con cui gira il server web.",
         "ValidationClientSecret": "Quel segreto contiene uno spazio, un a capo o un carattere di controllo. Copia di nuovo il Valore del segreto da Microsoft Entra, senza altro testo intorno.",
@@ -56,7 +56,7 @@
         "TestEmailFailed": "Invio dell'email di prova non riuscito.",
         "TestEmailRecipientLabel": "Invia a",
         "TestEmailSubject": "Email di prova di Missivus inviata da Matomo",
-        "TestEmailBody": "Questa è un'email di prova inviata dal plugin Missivus tramite l'API Microsoft Graph, dalla casella %1$s. Se la stai leggendo, Matomo può inviare email.",
+        "TestEmailBody": "Questa è un'email di prova inviata dal plugin Missivus tramite l'API Microsoft Graph, dalla cassetta postale %1$s. Se la stai leggendo, Matomo può inviare email.",
         "TestEmailSentTo": "Email di prova inviata a %1$s. Microsoft l'ha accettata. Controlla la posta in arrivo per confermare la consegna.",
         "TestEmailNoRecipient": "Nessun destinatario. Inserisci un indirizzo, oppure aggiungine uno al tuo account utente di Matomo.",
         "TestEmailInvalidRecipient": "Questo non è un indirizzo email valido.",
