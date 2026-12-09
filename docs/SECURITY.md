@@ -122,7 +122,7 @@ second lock rather than the first one.
 ### 12. Endpoint override URLs — Low
 
 *Reported by [@textagroup](https://github.com/textagroup) (Kirk Mayo) as
-[issue #1](https://github.com/Solvetus/missivus-matomo/issues/1), fixed in v0.1.4.*
+[issue #1](https://github.com/Missivus/missivus-matomo/issues/1), fixed in v0.1.4.*
 
 Finding 1 added `Endpoint::normalise()` and, in doing so, introduced this one: every refusal it
 raised ended with `: ' . $url`, the operator's configured value repeated back verbatim. The

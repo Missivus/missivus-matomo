@@ -104,7 +104,7 @@ Yes, with one temporary setting change. Matomo ships `enable_plugin_upload` **of
 any superuser upload a zip that Matomo then unpacks and executes — arbitrary PHP running as your web
 server user.
 
-The guide's [Upload via the Matomo UI](https://github.com/Solvetus/missivus-matomo/blob/main/docs/index.md#upload-via-the-matomo-ui-docker-or-locked-down-installs)
+The guide's [Upload via the Matomo UI](https://github.com/Missivus/missivus-matomo/blob/main/docs/index.md#upload-via-the-matomo-ui-docker-or-locked-down-installs)
 section walks through turning it on from inside the container, uploading and activating the plugin,
 and — importantly — turning it back off again afterwards. Leaving it on is a standing
 remote-code-execution path for anyone who ever gets a superuser session.
@@ -121,7 +121,7 @@ written to Matomo's log at error level.
 
 ## I got an error code from Microsoft. What does it mean?
 
-The common ones, in full in the [installation guide's troubleshooting table](https://github.com/Solvetus/missivus-matomo/blob/main/docs/index.md#when-it-does-not-work):
+The common ones, in full in the [installation guide's troubleshooting table](https://github.com/Missivus/missivus-matomo/blob/main/docs/index.md#when-it-does-not-work):
 
 | Code | Usually means |
 | --- | --- |
@@ -181,15 +181,15 @@ Microsoft's error, because it names your tenant. Two places have it in full:
 
 - **Send test email** on the Missivus settings page, for superusers.
 - The Matomo log. Matomo keeps no log file unless you ask for one; the
-  [installation guide](https://github.com/Solvetus/missivus-matomo/blob/main/docs/index.md#finding-a-failure-by-its-reference)
+  [installation guide](https://github.com/Missivus/missivus-matomo/blob/main/docs/index.md#finding-a-failure-by-its-reference)
   shows how. Until you do, Missivus writes failures to the PHP error log.
 
 ## Where do I report a bug, or a security problem?
 
 Bugs and feature requests: the
-[issue tracker](https://github.com/Solvetus/missivus-matomo/issues).
+[issue tracker](https://github.com/Missivus/missivus-matomo/issues).
 
 Security problems: email <security@missivus.com> instead, and please give us a chance to fix it
 before it becomes public.
-[docs/SECURITY.md](https://github.com/Solvetus/missivus-matomo/blob/main/docs/SECURITY.md)
+[docs/SECURITY.md](https://github.com/Missivus/missivus-matomo/blob/main/docs/SECURITY.md)
 documents what has already been reviewed.

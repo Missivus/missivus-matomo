@@ -10,7 +10,7 @@ Pick the release line that matches your Matomo:
 | Matomo 6.x | 1.x | `6.x-dev` | 8.3 or later |
 
 On PHP 8.1 or 8.2, keep the Missivus version you have and
-[upgrade PHP first](https://github.com/Solvetus/missivus-matomo/blob/main/docs/faq.md#which-php-version-do-i-need).
+[upgrade PHP first](https://github.com/Missivus/missivus-matomo/blob/main/docs/faq.md#which-php-version-do-i-need).
 
 You will need:
 
@@ -311,7 +311,7 @@ Or straight from git:
 
 ```bash
 cd /path/to/matomo
-git clone https://github.com/Solvetus/missivus-matomo.git plugins/Missivus
+git clone https://github.com/Missivus/missivus-matomo.git plugins/Missivus
 ./console plugin:activate Missivus
 ```
 
@@ -516,8 +516,8 @@ that Entra also accepts. This should not be necessary — please open an issue i
 ## Getting help
 
 Open an issue at
-<https://github.com/Solvetus/missivus-matomo/issues>. Never paste a client secret,
+<https://github.com/Missivus/missivus-matomo/issues>. Never paste a client secret,
 a certificate, or a PEM file into an issue.
 
-If you would rather have this set up for you, [Solvetus](https://solvetus.com) does paid
+If you would rather have this set up for you, [Missivus, by Solvetus](https://missivus.com/en/install) does paid
 installation and support.

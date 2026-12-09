@@ -3,7 +3,7 @@
 /**
  * Missivus — send Matomo email through the Microsoft Graph API.
  *
- * @link    https://github.com/Solvetus/missivus-matomo
+ * @link    https://github.com/Missivus/missivus-matomo
  * @license https://www.gnu.org/licenses/gpl-3.0.html GPL v3 or later
  */
 
@@ -19,8 +19,7 @@ use Solvetus\Missivus\Redactor;
  * OAuth2 client-credentials tokens, cached and refreshed.
  *
  * There is no refresh token in this grant — expiry simply means asking again. The cache TTL is set
- * five minutes short of the real expiry so a token is never presented to Graph in its last moments,
- * which is the same margin solvetus.com's contact-form worker uses.
+ * five minutes short of the real expiry so a token is never presented to Graph in its last moments.
  */
 class TokenProvider
 {

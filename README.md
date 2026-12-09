@@ -67,23 +67,23 @@ verify it actually took effect.
 | Matomo 6.x | 1.x | `6.x-dev` | 8.3 or later |
 
 - PHP with the `openssl` and `json` extensions (PHP 8.3 or later on both lines since 0.1.7 and 1.0.1;
-  [why, and what to do on an older PHP](https://github.com/Solvetus/missivus-matomo/blob/main/docs/faq.md#which-php-version-do-i-need))
+  [why, and what to do on an older PHP](https://github.com/Missivus/missivus-matomo/blob/main/docs/faq.md#which-php-version-do-i-need))
 - A Microsoft 365 tenant, and an administrator who can create an app registration, grant admin
   consent, and run one Exchange Online PowerShell command
 - A shared mailbox to send from. It needs **no licence**
 
 ### Getting started
 
-Install the plugin, then follow **[the installation guide](https://github.com/Solvetus/missivus-matomo/blob/main/docs/index.md)** —
+Install the plugin, then follow **[the installation guide](https://github.com/Missivus/missivus-matomo/blob/main/docs/index.md)** —
 it is written for someone who has never opened Microsoft Entra, and every click is spelled out.
 Budget about an hour for the Microsoft side. The
-[FAQ](https://github.com/Solvetus/missivus-matomo/blob/main/docs/faq.md) answers the questions that
+[FAQ](https://github.com/Missivus/missivus-matomo/blob/main/docs/faq.md) answers the questions that
 come up most often, and
-[docs/SECURITY.md](https://github.com/Solvetus/missivus-matomo/blob/main/docs/SECURITY.md) is the
+[docs/SECURITY.md](https://github.com/Missivus/missivus-matomo/blob/main/docs/SECURITY.md) is the
 standing security review.
 
 Missivus is free and open source (GPLv3). If you would rather not do the Entra and Exchange setup
-yourself, [Solvetus](https://solvetus.com) offers paid installation and support.
+yourself, [Missivus, by Solvetus](https://missivus.com/en/install) offers paid installation and support.
 
 ## Install
 
@@ -100,7 +100,7 @@ yourself, [Solvetus](https://solvetus.com) offers paid installation and support.
 
    You can also upload the zip through **Administration → Platform → Plugins → Install a new
    plugin**, if your Matomo allows plugin uploads —
-   [the guide explains how to enable that safely](https://github.com/Solvetus/missivus-matomo/blob/main/docs/index.md#upload-via-the-matomo-ui-docker-or-locked-down-installs).
+   [the guide explains how to enable that safely](https://github.com/Missivus/missivus-matomo/blob/main/docs/index.md#upload-via-the-matomo-ui-docker-or-locked-down-installs).
 
 2. **Activate it.** Either tick it under **Administration → Plugins**, or from the command line:
 
@@ -126,7 +126,7 @@ yourself, [Solvetus](https://solvetus.com) offers paid installation and support.
    Microsoft returned is shown on the page.
 
 That is the whole installation. **You do not need to edit `config.ini.php`.** The
-[`[Missivus]` overrides](https://github.com/Solvetus/missivus-matomo/blob/main/README.md#configuration)
+[`[Missivus]` overrides](https://github.com/Missivus/missivus-matomo/blob/main/README.md#configuration)
 below are entirely optional — they exist for people who prefer credentials to live in a file rather
 than the database.
 
@@ -145,7 +145,7 @@ Missivus forces it either way — setting it here just keeps a warning out of yo
 
 The plugin needs an app registration before any of the above will work. Full step-by-step
 instructions are in
-**[docs/index.md](https://github.com/Solvetus/missivus-matomo/blob/main/docs/index.md)**. In
+**[docs/index.md](https://github.com/Missivus/missivus-matomo/blob/main/docs/index.md)**. In
 outline:
 
 1. Create an app registration in Microsoft Entra.
@@ -187,7 +187,7 @@ If you use a certificate instead of a secret, swap those two lines for
 
 ## Security
 
-[docs/SECURITY.md](https://github.com/Solvetus/missivus-matomo/blob/main/docs/SECURITY.md) is the
+[docs/SECURITY.md](https://github.com/Missivus/missivus-matomo/blob/main/docs/SECURITY.md) is the
 standing security review: how secrets are kept out of logs, API responses and page source, how the
 test-email API method is authenticated, and the risks that were accepted rather than eliminated,
 with the reasoning for each.
@@ -202,7 +202,7 @@ php tests/run.php                       # the unit suite, no Composer or PHPUnit
 ./tools/build-zip.sh                    # builds dist/Missivus-<version>.zip for manual install
 ```
 
-[PLAN.md](https://github.com/Solvetus/missivus-matomo/blob/main/PLAN.md) documents the architecture, the DI seam, and — usefully before a Matomo
+[PLAN.md](https://github.com/Missivus/missivus-matomo/blob/main/PLAN.md) documents the architecture, the DI seam, and — usefully before a Matomo
 upgrade — the exact list of Matomo internals this plugin depends on, with class, method and the
 version they were verified against.
 
@@ -210,13 +210,13 @@ The Microsoft Graph transport in [`libs/Solvetus/Missivus/`](libs/Solvetus/Missi
 free of any Matomo symbol: it depends only on `openssl`, `json`, a two-method HTTP interface and a
 three-method cache interface, so the WordPress sibling plugin can vendor it unchanged.
 
-Release history is in [CHANGELOG.md](https://github.com/Solvetus/missivus-matomo/blob/main/CHANGELOG.md).
+Release history is in [CHANGELOG.md](https://github.com/Missivus/missivus-matomo/blob/main/CHANGELOG.md).
 
 ## Licence
 
-GPLv3 or later. See [LICENSE](https://github.com/Solvetus/missivus-matomo/blob/main/LICENSE).
+GPLv3 or later. See [LICENSE](https://github.com/Missivus/missivus-matomo/blob/main/LICENSE).
 
 ## Support
 
 Missivus is free and open source. If you would rather not do the Entra and Exchange setup yourself,
-[Solvetus](https://solvetus.com) offers paid installation and support.
+[Missivus, by Solvetus](https://missivus.com/en/install) offers paid installation and support.
