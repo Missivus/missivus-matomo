@@ -6,11 +6,11 @@
         "SettingEnabledTitle": "Envoyer les e-mails via Microsoft Graph",
         "SettingEnabledDescription": "Tant que cette option est désactivée, Matomo continue d'utiliser ses propres paramètres d'e-mail. Activez-la une fois les champs ci-dessous remplis et l'e-mail de test réussi.",
 
-        "SettingTenantIdTitle": "ID de l'annuaire (tenant)",
-        "SettingTenantIdDescription": "L'ID de l'annuaire (tenant) affiché sur la page Vue d'ensemble de l'inscription de votre application dans Microsoft Entra.",
+        "SettingTenantIdTitle": "ID d'annuaire (locataire)",
+        "SettingTenantIdDescription": "L'ID d'annuaire (locataire) affiché sur la page Vue d'ensemble de l'inscription de votre application dans Microsoft Entra.",
 
-        "SettingClientIdTitle": "ID de l'application (client)",
-        "SettingClientIdDescription": "L'ID de l'application (client) affiché sur la page Vue d'ensemble de l'inscription de votre application dans Microsoft Entra.",
+        "SettingClientIdTitle": "ID d'application (client)",
+        "SettingClientIdDescription": "L'ID d'application (client) affiché sur la page Vue d'ensemble de l'inscription de votre application dans Microsoft Entra.",
 
         "SettingAuthMethodTitle": "Méthode d'authentification",
         "SettingAuthMethodDescription": "La façon dont Matomo prouve qu'il est bien votre application. Un secret client est le plus rapide à configurer. Un certificat est plus sûr et ne circule pas dans le corps d'une requête, mais vous devez gérer un fichier de clé sur ce serveur.",
@@ -18,7 +18,7 @@
         "AuthMethodSecret": "Secret client",
 
         "SettingClientSecretTitle": "Secret client",
-        "SettingClientSecretDescription": "Le secret, colonne Valeur de la page Certificats & secrets de l'inscription de votre application. Il est enregistré en écriture seule : il n'est plus jamais affiché ni écrit dans le journal.",
+        "SettingClientSecretDescription": "Le secret, colonne Valeur de la page Certificats et secrets de l'inscription de votre application. Il est enregistré en écriture seule : il n'est plus jamais affiché ni écrit dans le journal.",
 
         "SettingCertificatePathTitle": "Chemin du fichier de certificat",
         "SettingCertificatePathDescription": "Nécessaire uniquement si vous avez choisi Certificat. Chemin absolu, sur ce serveur, d'un fichier PEM contenant à la fois la clé privée et le certificat. Conservez-le hors du répertoire de l'extension, lisible uniquement par l'utilisateur du serveur web.",
@@ -39,7 +39,7 @@
         "SettingTestEmailTitle": "Envoyer un e-mail de test",
         "SettingTestEmailDescription": "Le test utilise les paramètres enregistrés, pas ce qui est affiché à l'écran. Remplissez tout, cliquez sur Enregistrer, puis envoyez un e-mail de test pour vérifier tout le parcours, de bout en bout. En cas d'échec, l'erreur exacte renvoyée par Microsoft s'affiche.",
 
-        "ValidationTenantId": "Ceci ne ressemble pas à un ID d'annuaire (tenant). Collez la valeur de la page Vue d'ensemble de l'inscription de votre application : soit l'ID lui-même, par exemple 1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d, soit le domaine de votre tenant, par exemple votreentreprise.onmicrosoft.com.",
+        "ValidationTenantId": "Ceci ne ressemble pas à un ID d'annuaire (locataire). Collez la valeur de la page Vue d'ensemble de l'inscription de votre application : soit l'ID lui-même, par exemple 1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d, soit le domaine de votre locataire, par exemple votreentreprise.onmicrosoft.com.",
         "ValidationClientId": "Ceci ne ressemble pas à un ID d'application (client). Collez la valeur de la page Vue d'ensemble de l'inscription de votre application, de la forme 1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d.",
         "ValidationSenderMailbox": "Ceci n'est pas une adresse e-mail valide. Saisissez la boîte aux lettres partagée depuis laquelle tous les e-mails seront envoyés, par exemple noreply@example.com.",
         "ValidationCertificatePath": "Saisissez le chemin complet du fichier de certificat, à partir de la racine du serveur, par exemple /etc/matomo/missivus.pem.",

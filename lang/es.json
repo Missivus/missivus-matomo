@@ -6,11 +6,11 @@
         "SettingEnabledTitle": "Enviar el correo electrónico a través de Microsoft Graph",
         "SettingEnabledDescription": "Mientras esté desactivado, Matomo sigue usando su propia configuración de correo electrónico. Actívelo cuando los campos de abajo estén completos y el correo de prueba funcione.",
 
-        "SettingTenantIdTitle": "ID del directorio (tenant)",
-        "SettingTenantIdDescription": "El ID del directorio (tenant) que aparece en la página Información general del registro de su aplicación en Microsoft Entra.",
+        "SettingTenantIdTitle": "Identificador de directorio (inquilino)",
+        "SettingTenantIdDescription": "El identificador de directorio (inquilino) que aparece en la página Información general del registro de su aplicación en Microsoft Entra.",
 
-        "SettingClientIdTitle": "ID de la aplicación (cliente)",
-        "SettingClientIdDescription": "El ID de la aplicación (cliente) que aparece en la página Información general del registro de su aplicación en Microsoft Entra.",
+        "SettingClientIdTitle": "Identificador de aplicación (cliente)",
+        "SettingClientIdDescription": "El identificador de aplicación (cliente) que aparece en la página Información general del registro de su aplicación en Microsoft Entra.",
 
         "SettingAuthMethodTitle": "Método de autenticación",
         "SettingAuthMethodDescription": "Cómo demuestra Matomo que es su aplicación. Un secreto de cliente es lo más rápido de configurar. Un certificado es más seguro y no viaja en el cuerpo de una solicitud, pero tiene que gestionar un archivo de clave en este servidor.",
@@ -39,8 +39,8 @@
         "SettingTestEmailTitle": "Enviar un correo de prueba",
         "SettingTestEmailDescription": "La prueba usa la configuración guardada, no lo que aparece ahora en pantalla. Rellene todo, haga clic en Guardar y después envíe un correo de prueba para comprobar todo el recorrido, de principio a fin. Si falla, se muestra el error exacto de Microsoft.",
 
-        "ValidationTenantId": "Esto no parece un ID del directorio (tenant). Pegue el valor de la página Información general del registro de su aplicación: el propio ID, como 1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d, o el dominio de su tenant, como suempresa.onmicrosoft.com.",
-        "ValidationClientId": "Esto no parece un ID de la aplicación (cliente). Pegue el valor de la página Información general del registro de su aplicación, con este formato: 1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d.",
+        "ValidationTenantId": "Esto no parece un identificador de directorio (inquilino). Pegue el valor de la página Información general del registro de su aplicación: el propio identificador, como 1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d, o el dominio de su inquilino, como suempresa.onmicrosoft.com.",
+        "ValidationClientId": "Esto no parece un identificador de aplicación (cliente). Pegue el valor de la página Información general del registro de su aplicación, con este formato: 1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d.",
         "ValidationSenderMailbox": "Esta no es una dirección de correo electrónico válida. Introduzca el buzón compartido desde el que se enviará todo el correo, por ejemplo noreply@example.com.",
         "ValidationCertificatePath": "Introduzca la ruta completa del archivo de certificado, desde la raíz del servidor, por ejemplo /etc/matomo/missivus.pem.",
         "ValidationCertificatePathUnreadable": "No hay ningún archivo legible en %1$s. Compruebe la ruta y que el archivo pueda leerlo el usuario con el que se ejecuta el servidor web.",
