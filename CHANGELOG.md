@@ -6,6 +6,25 @@ All notable changes to Missivus for Matomo are recorded here. The format follows
 
 ## [Unreleased]
 
+### Security
+
+- **Redirects are no longer followed.** Missivus sent its requests through Matomo's HTTP client,
+  which follows redirects and repeats the request to the new address. A 307 or 308 from Microsoft's
+  token endpoint would have repeated the client secret there. On Matomo's socket transport, used
+  only when PHP has neither curl nor `allow_url_fopen`, any redirect would have, and a redirect
+  from Graph would also have repeated the access token. Microsoft does not redirect these requests,
+  so this needed a compromised or misconfigured endpoint or proxy. Now any redirect is a failed send, and the log names the host and the status.
+  Missivus makes its curl and fopen requests itself, with Matomo's proxy and CA settings; on PHP
+  without curl and without `allow_url_fopen`, attachments over 3 MB are refused instead of being
+  sent without their content.
+
+### Fixed
+
+- Attachments over 3 MB could not be uploaded on Matomo 5.0.0, or on any Matomo whose PHP lacks curl:
+  Matomo's HTTP client sent no body with the upload's PUT there. Missivus now sends it itself.
+
+### Changed
+
 - ci: GitHub builds the release zip and attaches it to the Release with its SHA-256.
 
 ## [0.1.7] — 2026-12-08

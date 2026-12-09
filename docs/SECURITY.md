@@ -2,7 +2,8 @@
 
 Review performed 2026-08-17 against the v0.1.1 tree, after the first live deployment. Finding 12 was
 added on 2026-08-18, from an external report against v0.1.3. Findings 13 and 14 were added on
-2026-12-08, from the compatibility test against Matomo 6.0.0.
+2026-12-08, from the compatibility test against Matomo 6.0.0. Finding 15 was added on 2026-12-09, from
+a code reading during the WordPress 0.1.3 release.
 
 Scope, as commissioned: the Graph transport, the settings model, the `Missivus.sendTestEmail` API
 method, and the Vue component — audited for **secret leakage** through logs, API responses, HTML
@@ -33,6 +34,7 @@ Everything marked *(verified)* was checked against Matomo's own source at
 | 12 | Endpoint override URLs were echoed verbatim into validation errors, logs and the test-email response | Low | **Fixed** |
 | 13 | A failed send showed Microsoft's error, with the tenant ID, to visitors and regular users | Low–Medium | **Fixed** |
 | 14 | Error bodies were cut to length before redaction, so part of a secret could survive the cut | Low | **Fixed** |
+| 15 | Matomo followed redirects, repeating the client secret or the access token to the host a redirect named | Low–Medium | **Fixed** |
 
 ---
 
@@ -201,6 +203,43 @@ out in two ways:
 lying across the cut lost its tail, and the part that was left no longer matched anything. Microsoft
 would have had to echo a credential at exactly that position, and no case is known. It now redacts
 first.
+
+### 15. Redirects were followed with credentials — Low–Medium
+
+*Fixed in v0.1.8 and v1.0.2.*
+
+`Adapter\MatomoHttpClient` sent every request through `Piwik\Http::sendHttpRequestBy()`. In every
+released Matomo (read in 5.0.0, 5.14.3 and 6.0.0) that follows redirects on all three of its
+transports: curl with `CURLOPT_FOLLOWLOCATION` and up to five hops, fopen with PHP's default
+`follow_location`, and the socket transport by calling itself with the same method, body and
+headers. Passing `followDepth = 0` changed nothing.
+
+What reached the host a redirect named was measured with the gate below against the unchanged
+adapter, on Matomo 5.14.3 and PHP 8.3 (`RED-2` in the 2026-12 test run):
+
+- **curl and fopen**, the transports almost every Matomo uses: a 307 or 308 from the token endpoint
+  repeated the client secret, and from Graph the request body (the message, up to a 3.2 MB upload
+  chunk). curl (7.83 and later) and PHP's fopen wrapper dropped the `Authorization` header when
+  the host changed, so the bearer token stayed behind. A 301, 302 or 303 was followed without a body.
+- **socket**, which Matomo uses only when PHP has neither curl nor `allow_url_fopen`: any 3xx
+  repeated the request whole, so the token endpoint gave away the client secret and every Graph
+  request the bearer token.
+
+Microsoft does not redirect these requests and they go over verified TLS, so this needed a
+compromised or misconfigured endpoint, proxy or base-URL override.
+
+**Fix.** Missivus now makes its curl and fopen requests itself, with redirects off, https only, and
+Matomo's own proxy and CA settings. The socket transport, which only Matomo implements, is called
+with its redirect budget spent, so a redirect it would follow throws before it connects; a PUT over
+it is refused, because it would arrive without its body. On every transport a 3xx is a failed send.
+The log names the host and the status, never the redirect target. Matomo's own switch for this
+(`$followRedirects`, matomo-org/matomo#25723) is not in a release yet.
+
+`tests/Integration/RedirectGateTest` runs on every Matomo and PHP in CI: two TLS hosts on the
+loopback interface, host A redirecting each step of a send (token, sendMail, draft, upload session,
+upload, draft send) with 301, 302, 303, 307 and 308, with and without a `Location`, to host B, on
+curl, fopen and socket. Host B receives nothing in all 96 sends, and no secret, token or upload URL
+reaches the message or the log.
 
 ---
 
