@@ -1,0 +1,66 @@
+{
+    "Missivus": {
+        "PluginDescription": "Envoyez tous les e-mails de Matomo via l'API Microsoft Graph, avec des autorisations d'application et une boîte aux lettres partagée. Sans connexion utilisateur, sans OAuth délégué, sans SMTP.",
+        "SettingsHeadline": "Missivus — e-mail via Microsoft Graph",
+
+        "SettingEnabledTitle": "Envoyer les e-mails via Microsoft Graph",
+        "SettingEnabledDescription": "Tant que cette option est désactivée, Matomo continue d'utiliser ses propres paramètres d'e-mail. Activez-la une fois les champs ci-dessous remplis et l'e-mail de test réussi.",
+
+        "SettingTenantIdTitle": "ID de l'annuaire (tenant)",
+        "SettingTenantIdDescription": "L'ID de l'annuaire (tenant) affiché sur la page Vue d'ensemble de l'inscription de votre application dans Microsoft Entra.",
+
+        "SettingClientIdTitle": "ID de l'application (client)",
+        "SettingClientIdDescription": "L'ID de l'application (client) affiché sur la page Vue d'ensemble de l'inscription de votre application dans Microsoft Entra.",
+
+        "SettingAuthMethodTitle": "Méthode d'authentification",
+        "SettingAuthMethodDescription": "La façon dont Matomo prouve qu'il est bien votre application. Un secret client est le plus rapide à configurer. Un certificat est plus sûr et ne circule pas dans le corps d'une requête, mais vous devez gérer un fichier de clé sur ce serveur.",
+        "AuthMethodCertificate": "Certificat",
+        "AuthMethodSecret": "Secret client",
+
+        "SettingClientSecretTitle": "Secret client",
+        "SettingClientSecretDescription": "Le secret, colonne Valeur de la page Certificats & secrets de l'inscription de votre application. Il est enregistré en écriture seule : il n'est plus jamais affiché ni écrit dans le journal.",
+
+        "SettingCertificatePathTitle": "Chemin du fichier de certificat",
+        "SettingCertificatePathDescription": "Nécessaire uniquement si vous avez choisi Certificat. Chemin absolu, sur ce serveur, d'un fichier PEM contenant à la fois la clé privée et le certificat. Conservez-le hors du répertoire de l'extension, lisible uniquement par l'utilisateur du serveur web.",
+
+        "SettingCertificatePassphraseTitle": "Phrase secrète du certificat",
+        "SettingCertificatePassphraseDescription": "Nécessaire uniquement si la clé privée est chiffrée. Elle est enregistrée en écriture seule : elle n'est plus jamais affichée ni écrite dans le journal.",
+
+        "SettingSenderMailboxTitle": "Boîte aux lettres d'expédition",
+        "SettingSenderMailboxDescription": "La boîte aux lettres partagée depuis laquelle tous les e-mails sont envoyés, par exemple noreply@example.com.",
+        "SettingSenderMailboxHelp": "Cette adresse est aussi imposée comme adresse d'expéditeur (From) de chaque e-mail, car un envoi avec les seules autorisations d'application ne peut pas en utiliser d'autre. Donnez la même adresse à noreply_email_address dans la section [General] de config.ini.php.",
+
+        "SettingSaveToSentItemsTitle": "Conserver une copie dans Éléments envoyés",
+        "SettingSaveToSentItemsDescription": "Enregistrer chaque e-mail envoyé dans le dossier Éléments envoyés de la boîte aux lettres partagée. Désactivé par défaut, pour qu'une boîte aux lettres no-reply ne se remplisse pas.",
+
+        "SettingFallbackTitle": "Revenir aux paramètres d'e-mail de Matomo",
+        "SettingFallbackDescription": "Si Microsoft Graph échoue, réessayer avec les paramètres SMTP ou PHP mail configurés dans Matomo. Désactivé par défaut : mieux vaut un échec visible qu'un e-mail qui se perd sans bruit. Dans tous les cas, l'échec est écrit dans le journal.",
+
+        "SettingTestEmailTitle": "Envoyer un e-mail de test",
+        "SettingTestEmailDescription": "Le test utilise les paramètres enregistrés, pas ce qui est affiché à l'écran. Remplissez tout, cliquez sur Enregistrer, puis envoyez un e-mail de test pour vérifier tout le parcours, de bout en bout. En cas d'échec, l'erreur exacte renvoyée par Microsoft s'affiche.",
+
+        "ValidationTenantId": "Ceci ne ressemble pas à un ID d'annuaire (tenant). Collez la valeur de la page Vue d'ensemble de l'inscription de votre application : soit l'ID lui-même, par exemple 1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d, soit le domaine de votre tenant, par exemple votreentreprise.onmicrosoft.com.",
+        "ValidationClientId": "Ceci ne ressemble pas à un ID d'application (client). Collez la valeur de la page Vue d'ensemble de l'inscription de votre application, de la forme 1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d.",
+        "ValidationSenderMailbox": "Ceci n'est pas une adresse e-mail valide. Saisissez la boîte aux lettres partagée depuis laquelle tous les e-mails seront envoyés, par exemple noreply@example.com.",
+        "ValidationCertificatePath": "Saisissez le chemin complet du fichier de certificat, à partir de la racine du serveur, par exemple /etc/matomo/missivus.pem.",
+        "ValidationCertificatePathUnreadable": "Aucun fichier lisible à l'emplacement %1$s. Vérifiez le chemin, et que le fichier est lisible par l'utilisateur sous lequel tourne le serveur web.",
+        "ValidationClientSecret": "Ce secret contient un espace, un saut de ligne ou un caractère de contrôle. Copiez à nouveau la Valeur du secret dans Microsoft Entra, sans aucun texte autour.",
+        "ValidationCertificatePassphrase": "Cette phrase secrète contient un espace, un saut de ligne ou un caractère de contrôle.",
+
+        "SetInConfigFile": "défini dans le fichier de configuration",
+        "SetInConfigFileDescription": "Cette valeur provient de la section [Missivus] de config.ini.php (ou de la variable d'environnement MISSIVUS_%1$s) et ne peut pas être modifiée ici. Pour la changer, modifiez ce fichier.",
+
+        "SendTestEmail": "Envoyer l'e-mail de test",
+        "SendingTestEmail": "Envoi…",
+        "TestEmailSent": "E-mail de test envoyé.",
+        "TestEmailFailed": "Échec de l'envoi de l'e-mail de test.",
+        "TestEmailRecipientLabel": "Envoyer à",
+        "TestEmailSubject": "E-mail de test Missivus envoyé par Matomo",
+        "TestEmailBody": "Ceci est un e-mail de test envoyé par l'extension Missivus via l'API Microsoft Graph, depuis la boîte aux lettres %1$s. Si vous le lisez, Matomo peut envoyer des e-mails.",
+        "TestEmailSentTo": "E-mail de test envoyé à %1$s. Microsoft l'a accepté. Vérifiez la boîte de réception pour confirmer la distribution.",
+        "TestEmailNoRecipient": "Aucun destinataire. Saisissez une adresse, ou ajoutez-en une à votre propre compte utilisateur Matomo.",
+        "TestEmailInvalidRecipient": "Ce n'est pas une adresse e-mail valide.",
+        "TestEmailNotReady": "Remplissez les paramètres ci-dessus, cochez « Envoyer les e-mails via Microsoft Graph », puis cliquez sur Enregistrer. L'e-mail de test est envoyé avec les paramètres enregistrés : ce bouton reste donc désactivé tant qu'ils ne sont pas complets.",
+        "TestEmailRequiresPost": "Missivus.sendTestEmail doit être appelé avec une requête HTTP POST."
+    }
+}
