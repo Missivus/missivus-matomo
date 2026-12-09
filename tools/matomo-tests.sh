@@ -69,6 +69,13 @@ git -c advice.detachedHead=false clone -q --depth 1 --branch "$matomo_ref" --rec
   https://github.com/matomo-org/matomo.git "$work/matomo"
 echo "Matomo $(git -C "$work/matomo" rev-parse --short HEAD) ($matomo_ref)"
 
+# Matomo 5.0.0 has no Mariadb schema class and runs MariaDB with the Mysql one. Integration tests,
+# which build a database, fail on the missing class otherwise.
+if [ "$schema" = Mariadb ] && [ ! -f "$work/matomo/core/Db/Schema/Mariadb.php" ]; then
+  schema=Mysql
+  echo "Matomo $matomo_ref has no Mariadb schema: using Mysql on MariaDB"
+fi
+
 # The plugin, from the committed tree.
 mkdir -p "$work/matomo/plugins/Missivus"
 git -C "$repo_root" archive "$tree" | tar -x -C "$work/matomo/plugins/Missivus"
