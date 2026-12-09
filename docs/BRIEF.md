@@ -6,7 +6,7 @@ This file is the spec. `/goal` conditions reference it. Read it fully before pla
 
 A Solvetus Labs plugin family that sends an application's outbound email through the Microsoft
 Graph API using APPLICATION permissions and a shared mailbox — no user login, no delegated OAuth,
-no paid extension. This repo is the Matomo plugin (`Solvetus/missivus-matomo`, GPLv3).
+no paid extension. This repo is the Matomo plugin (`Missivus/missivus-matomo`, GPLv3).
 A sibling repo `missivus-wordpress` will later vendor the same Graph transport class
 unchanged.
 
@@ -94,7 +94,7 @@ only; do NOT reuse that app registration.
 
 - Secrets: owner places them in .env / config files; agent references by path only, never prints
   values, never commits them.
-- Repo: `Solvetus/missivus-matomo` (Solvetus GitHub org). Small logical commits on
+- Repo: `Missivus/missivus-matomo` (Missivus GitHub org, moved from Solvetus in December 2026). Small logical commits on
   main. Push when tests pass.
 - Docs: marketplace-ready README, `docs/index.md` with the Azure/Entra and Exchange Online
   steps written for a non-expert (that guide is also the paid-install playbook), one tasteful
