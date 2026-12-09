@@ -464,6 +464,7 @@ the real `Piwik\Mail` path rather than the test button.
 | `AADSTS700027` or `invalid_client` with a certificate | The certificate Matomo is using is not the one uploaded to Entra | Re-upload `missivus.crt`; check `certificate_path` points at the PEM holding **both** the key and the certificate |
 | `AADSTS900023: Specified tenant identifier is not valid` | Wrong tenant ID | Recopy **Directory (tenant) ID** from the Overview page |
 | `ErrorAccessDenied` / `Access is denied` on send | The application access policy does not cover this mailbox, or admin consent was never granted | Re-run `Test-ApplicationAccessPolicy` from Part 5; re-check the green tick in Part 2 |
+| `… answered with a redirect (HTTP 3xx)` | Something between Matomo and Microsoft (a proxy, or a base-URL override in `config.ini.php`) sent the request elsewhere. Missivus never follows a redirect, so nothing was sent there | Check Matomo's `[proxy]` settings and any `login_base_url` / `graph_base_url` under `[Missivus]` |
 | `ErrorAccessDenied` only on large attachments | `Mail.ReadWrite` is missing | Add it in Part 2 and grant admin consent again |
 | `MailboxNotEnabledForRESTAPI` | The sender address is not a real Exchange Online mailbox | Check the shared mailbox exists and the address is spelled right |
 | `The mailbox is either inactive, soft-deleted, or is hosted on-premise` | The mailbox has not finished provisioning | Wait fifteen minutes and try again |
